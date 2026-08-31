@@ -1,1 +1,279 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ink: #0b1f33;
+  --color-ink2: #10293f;
+  --color-ink3: #16324c;
+  --color-paper: #f1f4f3;
+  --color-paper2: #e5ecea;
+  --color-card: #f8faf9;
+  --color-line: #c6d4d0;
+  --color-linedark: #22405c;
+  --color-teal: #0e7c86;
+  --color-tealbright: #46c9bf;
+  --color-moss: #1e7a4e;
+  --color-mosslight: #dcefe5;
+  --color-amber: #a86a08;
+  --color-amberlight: #f5e7cd;
+  --color-rust: #a53a2c;
+  --color-rustlight: #f4ddd7;
+  --color-slateblue: #28587b;
+  --color-slatebluelight: #dde9f2;
+  --color-msblue: #1470b8;
+  --color-fog: #9fb4b0;
+
+  --font-display: "Archivo", "IBM Plex Sans", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Consolas", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-teal);
+  color: #eafaf8;
+}
+
+/* ---------- display type ---------- */
+.disp {
+  font-family: var(--font-display);
+  font-stretch: 122%;
+  letter-spacing: -0.028em;
+  font-weight: 800;
+}
+.disp-black {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  font-weight: 900;
+}
+.kick {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* ---------- ambient layers ---------- */
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.ledger-light {
+  background-color: var(--color-paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    rgba(11, 31, 51, 0.045) 35px,
+    rgba(11, 31, 51, 0.045) 36px
+  );
+}
+.ledger-dark {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(ellipse 60% 45% at 82% 8%, rgba(70, 201, 191, 0.12), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 8% 90%, rgba(20, 112, 184, 0.1), transparent 60%),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 39px,
+      rgba(233, 242, 240, 0.045) 39px,
+      rgba(233, 242, 240, 0.045) 40px
+    );
+}
+.grid-dark {
+  background-image:
+    linear-gradient(rgba(233, 242, 240, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233, 242, 240, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* ---------- reveal on scroll ---------- */
+.rv {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.2, 0.6, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+.rv-line {
+  display: block;
+  overflow: hidden;
+}
+.rv-line > span {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.rv-line.in > span {
+  transform: translateY(0);
+}
+
+/* ---------- marquee ticker ---------- */
+.marquee {
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 52s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- stamps & passport ---------- */
+.stamp {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: 0.15rem 0.55rem;
+  font-weight: 600;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cfilter id='r'%3E%3CfeTurbulence baseFrequency='0.55' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.92 0.06'/%3E%3C/filter%3E%3Crect width='120' height='40' fill='%23fff' filter='url(%23r)'/%3E%3C/svg%3E");
+}
+.stamp-thump {
+  animation: thump 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes thump {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg) scale(1.9);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.92;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+.floaty {
+  animation: floaty 7s ease-in-out infinite;
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+.pulse-dot {
+  animation: pulsedot 2.1s ease-in-out infinite;
+}
+@keyframes pulsedot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(70, 201, 191, 0.55);
+  }
+  55% {
+    box-shadow: 0 0 0 7px rgba(70, 201, 191, 0);
+  }
+}
+.mrz {
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ---------- pipeline flow ---------- */
+.flowdash {
+  stroke-dasharray: 5 5;
+  animation: flowdash 1.4s linear infinite;
+}
+@keyframes flowdash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* ---------- misc ---------- */
+.row-hover {
+  transition: background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+.chip-btn {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+.chip-btn:hover {
+  transform: translateY(-1px);
+}
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.3s ease;
+}
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+::-webkit-scrollbar {
+  width: 11px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink3);
+  border: 3px solid var(--color-paper2);
+  border-radius: 8px;
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .rv,
+  .rv-line > span {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .floaty,
+  .flowdash,
+  .pulse-dot {
+    animation: none;
+  }
+}
